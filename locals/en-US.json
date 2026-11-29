@@ -9,6 +9,8 @@
   "nav.home": "Home",
   "nav.about": "About",
   "nav.stack": "Tech stack",
+  "nav.projects": "Recent projects",
+  "nav.contact": "Contact",
   "brand.github": "GitHub",
   "hero.eyebrow": "HELLO, WORLD. HELLO, YOU.",
   "hero.titleCode": "Exploring through code,",

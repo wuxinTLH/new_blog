@@ -161,10 +161,15 @@ resizeCanvas();
 
 // Keep the single-page navigation in sync without requiring client-side routing.
 const navigation = document.querySelectorAll<HTMLAnchorElement>('.nav-link');
-const sections = [...document.querySelectorAll<HTMLElement>('main > section[id]')];
+const sections = [...navigation].flatMap(link => {
+  const section = document.getElementById(link.hash.slice(1));
+  return section ? [section] : [];
+});
 function updateNavigation() {
   let active = 'home';
   for (const section of sections) if (section.getBoundingClientRect().top <= innerHeight * .4) active = section.id;
+  // The last section cannot always reach the threshold on short desktop footers.
+  if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) active = sections.at(-1)?.id ?? active;
   navigation.forEach(link => {
     const selected = link.hash === `#${active}`;
     link.classList.toggle('active', selected);
