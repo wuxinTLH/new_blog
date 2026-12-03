@@ -159,7 +159,7 @@ test('homepage, links, navigation and responsive layout', async ({ page }) => {
   await page.getByRole('link', { name: '关于', exact: true }).click();
   await expect(page).toHaveURL(/#about$/);
   await expect(page.locator('#about')).toHaveClass(/about-section/);
-  await expect(page.locator('#photos-title')).toBeInViewport();
+  await expect(page.locator('#about-title')).toBeInViewport();
   await page.getByRole('link', { name: '技术栈', exact: true }).click();
   await expect(page).toHaveURL(/#stack$/);
   await expect(page.locator('#stack-title')).toBeInViewport();
