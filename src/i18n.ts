@@ -29,6 +29,8 @@ export function getLocale(): Locale {
 
 function applyTranslations(): void {
   document.documentElement.lang = locale;
+  document.querySelector('meta[property="og:locale"]')?.setAttribute('content', locale.replace('-', '_'));
+  document.querySelector('meta[property="og:locale:alternate"]')?.setAttribute('content', locale === 'zh-CN' ? 'en_US' : 'zh_CN');
   document.querySelectorAll<HTMLElement>('[data-i18n]').forEach(element => {
     const key = element.dataset.i18n;
     if (key) element.textContent = t(key);

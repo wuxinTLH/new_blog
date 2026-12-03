@@ -140,7 +140,9 @@ export function initPhotoCarousel(photos: Photo[]) {
       const photo = photos[(index + delta + photos.length) % photos.length];
       preload(photo.thumbnail ?? photo.url);
     }
-    image.alt = t('photo.alt', { number: photos[index].number });
+    const descriptionKey = `photo.description${photos[index].number}`;
+    const description = t(descriptionKey);
+    image.alt = description === descriptionKey ? t('photo.alt', { number: photos[index].number }) : description;
     if (zoomed) {
       largeImage.src = photos[index].url;
       largeImage.alt = image.alt;

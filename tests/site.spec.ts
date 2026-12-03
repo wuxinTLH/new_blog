@@ -59,7 +59,7 @@ test('carousel loads lightweight thumbnails and opens original only on demand', 
   await expect(image).toHaveAttribute('src', /\.webp/);
   await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await page.locator('[data-photo-next]').click();
-  await expect(image).toHaveAttribute('alt', /nz_2$/);
+  await expect(image).toHaveAttribute('alt', '粉色格纹裙、白色长袜与黑色系带鞋的穿搭细节');
   await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   expect(originals).toEqual([]);
   await image.click();
@@ -158,7 +158,7 @@ test('homepage, links, navigation and responsive layout', async ({ page }) => {
   await expect(page.locator('footer')).toContainText('SakuraMikku. All rights reserved.');
   await page.getByRole('link', { name: '关于', exact: true }).click();
   await expect(page).toHaveURL(/#about$/);
-  await expect(page.locator('#about')).toHaveClass(/photos-section/);
+  await expect(page.locator('#about')).toHaveClass(/about-section/);
   await expect(page.locator('#photos-title')).toBeInViewport();
   await page.getByRole('link', { name: '技术栈', exact: true }).click();
   await expect(page).toHaveURL(/#stack$/);
