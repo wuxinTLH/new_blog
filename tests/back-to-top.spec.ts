@@ -12,6 +12,15 @@ test('back to top uses four independent icons and returns without overlapping th
     await expect(button.locator('svg:visible')).toHaveCount(1);
     await expect(button.locator(`[data-top-icon="${theme}"]`)).toBeVisible();
   }
+  if (test.info().project.name === 'desktop') {
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    const bounds = await page.evaluate(() => {
+      const shell = document.querySelector('.site-shell')!.getBoundingClientRect();
+      const top = document.querySelector('.back-to-top')!.getBoundingClientRect();
+      return { shellRight: shell.right, buttonRight: top.right };
+    });
+    expect(Math.abs(bounds.buttonRight - bounds.shellRight)).toBeLessThan(2);
+  }
   const rect = await button.boundingBox();
   const dock = await page.locator('.theme-dock').boundingBox();
   expect(rect!.y + rect!.height).toBeLessThan(dock!.y);
