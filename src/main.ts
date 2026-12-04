@@ -159,6 +159,18 @@ document.addEventListener('themechange', () => { clearEffects(); follower.datase
 follower.dataset.theme = currentTheme;
 resizeCanvas();
 
+const backToTop = document.querySelector<HTMLButtonElement>('.back-to-top')!;
+function updateBackToTop() {
+  // Keep keyboard focus stable while the page is returning to the top.
+  backToTop.hidden = scrollY < 300 && document.activeElement !== backToTop;
+}
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+});
+backToTop.addEventListener('blur', updateBackToTop);
+window.addEventListener('scroll', updateBackToTop, { passive: true });
+updateBackToTop();
+
 // Keep the single-page navigation in sync without requiring client-side routing.
 const navigation = document.querySelectorAll<HTMLAnchorElement>('.nav-link');
 const sections = [...navigation].flatMap(link => {
