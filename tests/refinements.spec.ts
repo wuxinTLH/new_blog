@@ -28,3 +28,14 @@ test('share metadata is static for crawlers and follows browser locale', async (
   await page.locator('[data-locale-select]').selectOption('zh-CN');
   await expect(page.locator('.photo-image')).toHaveAttribute('alt', /浅蓝色印花上衣/);
 });
+
+test('Vibe Coding signature is visible above the theme dock at the page bottom', async ({ page }) => {
+  await page.goto('/');
+  const badge = page.locator('.site-footer > :last-child').getByText('Vibe Coding', { exact: true });
+  const dock = page.locator('.theme-dock');
+  await expect(badge).toBeVisible();
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await expect(badge).toBeInViewport({ ratio: 1 });
+  const [badgeBox, dockBox] = await Promise.all([badge.boundingBox(), dock.boundingBox()]);
+  expect(badgeBox!.y + badgeBox!.height).toBeLessThan(dockBox!.y);
+});
